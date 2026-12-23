@@ -14,7 +14,7 @@
 
     // --- User Input ---
     let teeTimeRaw = prompt(
-        "Booking tool V2.8a (Test) : Pacemakers use only.\n" +
+        "Booking tool V2.8b (Test) : Pacemakers use only.\n" +
         "Enter your target tee time (e.g., 09:10):"
     );
     if (!teeTimeRaw) { alert("No tee time entered."); return; }
@@ -264,6 +264,8 @@
                     "Row Found: YES\n" +
                     "Date Input: YES\n" +
                     "Date Match: NO\n\n" +
+                    "Expected Date: " + bookingSystemDate + "\n" +
+                    "Actual Date: " + actualBookingDate + "\n\n" +
                     "Result:\n\n" +
                     "Booking row found but date does not match expected booking date."
                 );

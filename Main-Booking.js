@@ -1,4 +1,5 @@
-// Version 2.7 (LIVE) — Enhanced diagnostics and anomaly detection
+// Version 2.8 (LIVE) — Enhanced diagnostics and anomaly detection
+// Fixed year end date bug
 // WINTER BOOKING
 (function () {
 
@@ -13,7 +14,7 @@
 
     // --- User Input ---
     let teeTimeRaw = prompt(
-        "Booking tool V2.7 (LIVE) : Pacemakers use only.\n" +
+        "Booking tool V2.8 (LIVE) : Pacemakers use only.\n" +
         "Enter your target tee time (e.g., 09:10):"
     );
     if (!teeTimeRaw) { alert("No tee time entered."); return; }
@@ -31,7 +32,34 @@
         let parts = str.replace(',', '').split(' ');
         let day = parts[1].replace(/\D/g, '').padStart(2, '0');
         let monthName = parts[2];
-        let year = parts[3] || (new Date().getFullYear());
+        let year = parts[3];
+
+// Fix for year end date bug
+if (!year) {
+    const today = new Date();
+    year = today.getFullYear();
+
+    const monthMapForDate = {
+        January: 0, February: 1, March: 2, April: 3,
+        May: 4, June: 5, July: 6, August: 7,
+        September: 8, October: 9, November: 10, December: 11
+    };
+
+    const bookingDate = new Date(
+        year,
+        monthMapForDate[monthName],
+        Number(day)
+    );
+
+    if (bookingDate < new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+    )) {
+        year++;
+    }
+}
+
         const monthMap = {
             January: '01', February: '02', March: '03', April: '04',
             May: '05', June: '06', July: '07', August: '08',

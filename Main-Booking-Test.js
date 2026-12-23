@@ -32,7 +32,32 @@
         let parts = str.replace(',', '').split(' ');
         let day = parts[1].replace(/\D/g, '').padStart(2, '0');
         let monthName = parts[2];
-        let year = parts[3] || (new Date().getFullYear());
+        let year = parts[3];
+
+if (!year) {
+    const today = new Date();
+    year = today.getFullYear();
+
+    const monthMapForDate = {
+        January: 0, February: 1, March: 2, April: 3,
+        May: 4, June: 5, July: 6, August: 7,
+        September: 8, October: 9, November: 10, December: 11
+    };
+
+    const bookingDate = new Date(
+        year,
+        monthMapForDate[monthName],
+        Number(day)
+    );
+
+    if (bookingDate < new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+    )) {
+        year++;
+    }
+}
         const monthMap = {
             January: '01', February: '02', March: '03', April: '04',
             May: '05', June: '06', July: '07', August: '08',

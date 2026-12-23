@@ -168,6 +168,7 @@
             let bookButtonFound = false;
             let rowText = "";
             let detectedNames = [];
+            let actualBookingDate = "";
             for (const row of table.querySelectorAll('tr')) {
                 const tCell = row.querySelector('th.slot-time');
                 if (!tCell) continue;
@@ -176,8 +177,11 @@
                 rowFound = true;
                 rowText = row.innerText || row.textContent || "";
                 const dateInput = row.querySelector('input[name="date"]');
+                
                 if (dateInput) {
                     dateInputFound = true;
+                    actualBookingDate = dateInput.value;
+
                     if (dateInput.value === bookingSystemDate) {
                         dateMatch = true;
                         const btn = Array.from(
@@ -239,6 +243,9 @@
                     "Row Found: YES\n" +
                     "Date Input: NO\n" +
                     "Book Button: NO\n\n" +
+                    "Date Match: NO\n\n" +
+                    "Expected Date: " + bookingSystemDate + "\n" +
+                    "Actual Date: " + actualBookingDate + "\n\n" +
                     "Result:\n\n" +
                     "Booking row exists but booking form is incomplete.\n\n" +
                     "Likely Cause:\n\n" +
